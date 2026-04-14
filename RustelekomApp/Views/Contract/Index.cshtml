@@ -1,0 +1,67 @@
+﻿@model IEnumerable<Contract>
+@{
+    ViewData["Title"] = "Список договоров";
+}
+
+<div class="card card-custom">
+    <div class="card-header bg-white">
+        <h2 class="mb-0"> Список договоров на предоставление услуг</h2>
+    </div>
+    <div class="card-body">
+        <a asp-action="Edit" class="btn btn-primary mb-3">
+            ➕ Добавить договор
+        </a>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>ФИО</th>
+                        <th>IP-адрес</th>
+                        <th>Тип услуги</th>
+                        <th>Дата договора</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.FullName</td>
+                            <td><code>@item.IpAddress</code></td>
+                            <td>
+                                @{
+                                    string serviceName = item.ServiceType switch
+                                    {
+                                        "internet" => " Интернет",
+                                        "video" => " Видеонаблюдение",
+                                        "ip-telephony" => " IP-телефония",
+                                        _ => item.ServiceType
+                                    };
+                                }
+                                @serviceName
+                            </td>
+                            <td>@item.ContractDate.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <form asp-action="ToggleStatus" method="post" style="display:inline">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" class="btn btn-status btn-sm @(item.IsActive ? "btn-success" : "btn-danger")">
+                                        @(item.IsActive ? "✅ Предоставляется" : "❌ Отказано")
+                                    </button>
+                                </form>
+                            </td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">
+                                    Редактировать
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

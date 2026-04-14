@@ -1,0 +1,58 @@
+﻿@model Contract
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Новый договор" : "Редактирование договора";
+}
+
+<div class="card card-custom">
+    <div class="card-header bg-white">
+        <h2 class="mb-0">@ViewData["Title"]</h2>
+    </div>
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label fw-bold">ФИО</label>
+                <input asp-for="FullName" class="form-control" placeholder="Иванов Иван Иванович" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+                <div class="form-text">Формат: три слова, каждое с большой буквы</div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="IpAddress" class="form-label fw-bold">IP-адрес</label>
+                <input asp-for="IpAddress" class="form-control" placeholder="192.168.1.1" />
+                <span asp-validation-for="IpAddress" class="text-danger"></span>
+                <div class="form-text">Пример: 192.168.1.1 (четыре числа от 0 до 255)</div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ServiceType" class="form-label fw-bold">Тип услуги</label>
+                <select asp-for="ServiceType" class="form-select">
+                    <option value="">-- Выберите тип услуги --</option>
+                    <option value="internet">🌐 Интернет</option>
+                    <option value="video">📹 Видеонаблюдение</option>
+                    <option value="ip-telephony">📞 IP-телефония</option>
+                </select>
+                <span asp-validation-for="ServiceType" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ContractDate" class="form-label fw-bold">Дата заключения договора</label>
+                <input asp-for="ContractDate" type="date" class="form-control" />
+                <span asp-validation-for="ContractDate" class="text-danger"></span>
+                <div class="form-text">Дата не может быть в будущем</div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success px-4">💾 Сохранить</button>
+                <a asp-action="Index" class="btn btn-secondary px-4">↩️ Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
